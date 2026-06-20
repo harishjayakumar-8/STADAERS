@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="STADAERS — Smart Traffic Accident Detection And Emergency Response System. AI-powered real-time monitoring with instant alerts.">
+  <title>STADAERS — Smart Traffic Accident Detection & Emergency Response</title>
+  <link href="../static/assets/img/favicon.png" rel="icon">
+  <link href="../static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/assets/css/stadaers-ui.css" rel="stylesheet">
+  <link href="../static/assets/css/sidebar-additions.css" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar app-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="/">
+        <div class="brand-icon"><i class="bi bi-shield-check"></i></div>
+        <span class="brand-copy">
+          <strong>STADAERS</strong>
+          <small>AI emergency response</small>
+        </span>
+      </a>
+      <div class="landing-nav-links" id="landing-nav-links">
+        <a class="nav-link active" href="/"><i class="bi bi-house"></i> Home</a>
+        <a class="nav-link" href="#features"><i class="bi bi-grid"></i> Features</a>
+        <a class="nav-link btn-nav-action" href="/UserLogin"><i class="bi bi-person-plus"></i> Get Started</a>
+      </div>
+      <button class="navbar-toggler" aria-label="Toggle navigation" aria-expanded="false" data-target="landing-nav-links">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero-section">
+    <div class="container" style="position:relative;z-index:1;">
+      <div style="max-width:640px;animation:fadeUp 500ms var(--ease-out);">
+        <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.15);border-radius:var(--r-full);padding:0.35rem 0.85rem;font-size:0.78rem;color:rgba(255,255,255,0.85);font-weight:600;margin-bottom:1.5rem;">
+          <i class="bi bi-cpu"></i> AI-Powered Detection System
+        </div>
+        <h1>
+          Smart Traffic Accident<br>
+          <span class="gradient-text">Detection & Response</span>
+        </h1>
+        <p>Real-time AI vision monitoring that detects road accidents instantly and dispatches emergency alerts via SMS and email — automatically.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;margin-top:2rem;">
+          <a class="btn btn-primary btn-lg" href="/UserLogin">
+            <i class="bi bi-person-plus-fill"></i> Operator Login
+          </a>
+          <a class="btn btn-lg" href="/AdminLogin"
+             style="background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.2);min-height:52px;padding:0.85rem 1.75rem;font-size:1rem;font-weight:600;display:inline-flex;align-items:center;gap:0.5rem;border-radius:var(--r-md);">
+            <i class="bi bi-shield-lock"></i> Admin Access
+          </a>
+        </div>
+        <div class="hero-badges">
+          <span class="hero-badge"><i class="bi bi-camera-video"></i> Live Detection</span>
+          <span class="hero-badge"><i class="bi bi-envelope"></i> Email Alerts</span>
+          <span class="hero-badge"><i class="bi bi-phone"></i> SMS Alerts</span>
+          <span class="hero-badge"><i class="bi bi-database"></i> Event Logging</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Features -->
+  <section class="landing-section" id="features">
+    <div class="container">
+      <div style="text-align:center;margin-bottom:3rem;animation:fadeUp 500ms var(--ease-out);">
+        <span class="eyebrow" style="justify-content:center;display:flex;margin-bottom:0.5rem;">Platform Capabilities</span>
+        <h2 class="landing-section-title">Everything you need for emergency response</h2>
+        <p class="landing-section-sub" style="margin:0.5rem auto 0;text-align:center;">STADAERS provides a complete AI surveillance and alert pipeline, from detection to notification.</p>
+      </div>
+      <div class="grid-3">
+        <div class="feature-card" data-animate>
+          <i class="bi bi-camera-video-fill feature-icon"></i>
+          <div class="feature-title">Real-Time Detection</div>
+          <p class="feature-desc">YOLO AI vision processes your webcam feed live, identifying accident events with high confidence scoring.</p>
+        </div>
+        <div class="feature-card" data-animate data-delay="1">
+          <i class="bi bi-bell-fill feature-icon"></i>
+          <div class="feature-title">Instant Alerts</div>
+          <p class="feature-desc">Automatic email and SMS notifications are dispatched the moment an accident is confirmed by the AI engine.</p>
+        </div>
+        <div class="feature-card" data-animate data-delay="2">
+          <i class="bi bi-camera-fill feature-icon"></i>
+          <div class="feature-title">Snapshot Capture</div>
+          <p class="feature-desc">Every detection event is captured as a timestamped snapshot, stored and accessible from the dashboard.</p>
+        </div>
+        <div class="feature-card" data-animate data-delay="1">
+          <i class="bi bi-people-fill feature-icon"></i>
+          <div class="feature-title">Operator Management</div>
+          <p class="feature-desc">Admins can manage all registered operators, view their activity, and maintain system access control.</p>
+        </div>
+        <div class="feature-card" data-animate data-delay="2">
+          <i class="bi bi-clock-history feature-icon"></i>
+          <div class="feature-title">Full Event History</div>
+          <p class="feature-desc">Complete detection logs with confidence scores, alert delivery status, and snapshot references per event.</p>
+        </div>
+        <div class="feature-card" data-animate data-delay="3">
+          <i class="bi bi-shield-check feature-icon"></i>
+          <div class="feature-title">Secure Access</div>
+          <p class="feature-desc">Separate operator and admin authentication with session-based access control for full system security.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA Banner -->
+  <section style="background:linear-gradient(135deg,var(--navy) 0%,var(--primary-dark) 100%);padding:4rem 0;text-align:center;">
+    <div class="container" style="animation:fadeUp 500ms var(--ease-out);">
+      <h2 style="color:white;margin-bottom:0.75rem;">Ready to monitor your zone?</h2>
+      <p style="color:rgba(255,255,255,0.65);margin-bottom:2rem;font-size:1rem;">Register as an operator and deploy AI accident detection in minutes.</p>
+      <div style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+        <a class="btn btn-primary btn-lg" href="/UserLogin">
+          <i class="bi bi-person-plus-fill"></i> Create Operator Account
+        </a>
+        <a class="btn btn-lg" href="/AdminLogin"
+           style="background:rgba(255,255,255,0.1);color:white;border:1px solid rgba(255,255,255,0.2);min-height:52px;padding:0.85rem 1.75rem;font-size:1rem;font-weight:600;display:inline-flex;align-items:center;gap:0.5rem;border-radius:var(--r-md);">
+          <i class="bi bi-shield-lock"></i> Admin Login
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>STADAERS</strong> — Smart Traffic Accident Detection And Emergency Response System
+    </div>
+  </footer>
+
+  <script src="../static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/assets/js/stadaers.js"></script>
+</body>
+</html>

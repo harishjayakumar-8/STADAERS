@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detection Logs — STADAERS Admin</title>
+  <link href="{{ url_for('static', filename='assets/img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/stadaers-ui.css') }}" rel="stylesheet">
+</head>
+<body>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div id="flash-messages" data-flash-messages="{{ messages | tojson }}"></div>{% endif %}
+  {% endwith %}
+
+  <div class="admin-layout">
+
+    <!-- LEFT SIDEBAR -->
+    {% include 'admin_sidebar.html' %}
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+
+      <!-- Top bar -->
+      {% set active_icon = "bi-clock-history" %}
+      {% set active_title = "Detection Logs" %}
+      {% include 'admin_topbar.html' %}
+
+      <div class="admin-content">
+
+        <div class="admin-page-header" data-animate>
+          <span class="eyebrow eyebrow-danger">Event Tracking</span>
+          <h1>Detection Logs</h1>
+          <p>Complete accident detection history with confidence scores, alert delivery, operator info, and expandable snapshots.</p>
+        </div>
+
+        <!-- Summary metrics -->
+        <div class="grid-4 mb-4">
+          <div class="metric-box" data-animate>
+            <div class="metric-icon" style="background:var(--danger-bg);color:var(--danger);"><i class="bi bi-exclamation-triangle-fill"></i></div>
+            <div class="metric-value">{{ history | length if history else 0 }}</div>
+            <div class="metric-label">Total Events</div>
+          </div>
+          <div class="metric-box" data-animate data-delay="1">
+            <div class="metric-icon" style="background:var(--success-bg);color:var(--success);"><i class="bi bi-envelope-check-fill"></i></div>
+            <div class="metric-value">
+              {{ emails_delivered | default(0) }}
+            </div>
+            <div class="metric-label">Emails Delivered</div>
+          </div>
+          <div class="metric-box" data-animate data-delay="2">
+            <div class="metric-icon" style="background:var(--info-bg);color:var(--info);"><i class="bi bi-camera-fill"></i></div>
+            <div class="metric-value">
+              {{ snapshots_captured | default(0) }}
+            </div>
+            <div class="metric-label">Snapshots Captured</div>
+          </div>
+          <div class="metric-box" data-animate data-delay="3">
+            <div class="metric-icon" style="background:var(--primary-light);color:var(--primary);"><i class="bi bi-people-fill"></i></div>
+            <div class="metric-value">{{ data | length if data else 0 }}</div>
+            <div class="metric-label">Active Operators</div>
+          </div>
+        </div>
+
+        <!-- Full detection log table -->
+        <div class="card" data-animate>
+          <div class="card-body">
+            <div class="section-hd">
+              <div>
+                <span class="eyebrow">Complete Record</span>
+                <h2>All Detection Events</h2>
+              </div>
+              <span class="badge badge-primary">{{ history | length if history else 0 }} EVENTS</span>
+            </div>
+
+            {% if history %}
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Timestamp</th>
+                    <th>Operator</th>
+                    <th>Detection Type</th>
+                    <th>Confidence</th>
+                    <th>Email</th>
+                    <th>SMS</th>
+                    <th>Snapshot</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for item in history %}
+                  <tr>
+                    <td><span style="font-size:0.78rem;color:var(--text-3);font-family:'Monaco',monospace;">{{ item[0] }}</span></td>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:0.6rem;">
+                        <div style="width:28px;height:28px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--accent));display:grid;place-items:center;color:white;font-size:0.7rem;font-weight:800;flex-shrink:0;">
+                          {{ item[1][0] if item[1] else '?' }}
+                        </div>
+                        <strong style="color:var(--text-1);font-size:0.88rem;">{{ item[1] }}</strong>
+                      </div>
+                    </td>
+                    <td><span class="badge badge-danger">{{ item[2] }}</span></td>
+                    <td>
+                      <strong style="color:var(--primary);font-size:0.95rem;">{{ item[3] }}</strong>
+                    </td>
+                    <td>
+                      <span class="del-badge {% if item[4] == 'Delivered' %}delivered{% elif item[4] == 'Pending' %}pending{% else %}failed{% endif %}">
+                        {{ item[4] }}
+                      </span>
+                    </td>
+                    <td>
+                      <span class="del-badge {% if item[5] == 'Delivered' %}delivered{% elif item[5] == 'Pending' %}pending{% else %}failed{% endif %}">
+                        {{ item[5] }}
+                      </span>
+                    </td>
+                    <td>
+                      {% if item[6] %}
+                      <img class="snapshot-thumb"
+                           src="{{ url_for('Snapshot', filename=item[6]) }}"
+                           data-src="{{ url_for('Snapshot', filename=item[6]) }}"
+                           data-title="Detection by {{ item[1] }} — {{ item[0] }}"
+                           alt="Snapshot">
+                      {% else %}
+                      <span style="color:var(--text-3);font-size:0.82rem;">—</span>
+                      {% endif %}
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+            {% else %}
+            <div class="empty-state">
+              <i class="bi bi-inbox"></i>
+              <p>No detection events recorded yet. Events appear here when operators run the AI detection system.</p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/stadaers.js') }}"></script>
+  <script>
+    (function() {
+      var toggle = document.getElementById('sidebarToggle');
+      var sidebar = document.getElementById('sidebar');
+      var overlay = document.getElementById('sidebarOverlay');
+      function open() { sidebar.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('sidebar-open'); toggle.innerHTML='<i class="bi bi-x-lg"></i>'; }
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('sidebar-open'); toggle.innerHTML='<i class="bi bi-list"></i>'; }
+      toggle.addEventListener('click', function() { sidebar.classList.contains('open') ? close() : open(); });
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>

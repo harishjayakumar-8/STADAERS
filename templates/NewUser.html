@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register Operator — STADAERS</title>
+  <link href="../static/assets/img/favicon.png" rel="icon">
+  <link href="../static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/assets/css/stadaers-ui.css" rel="stylesheet">
+</head>
+<body class="auth-page">
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div id="flash-messages" data-flash-messages="{{ messages | tojson }}"></div>{% endif %}
+  {% endwith %}
+
+  <div class="auth-split" style="max-width: 1000px; animation: fadeUp 400ms var(--ease-out);">
+    <!-- Brand panel -->
+    <div class="auth-brand">
+      <div class="auth-brand-inner">
+        <div class="auth-brand-logo"><i class="bi bi-person-plus"></i></div>
+        <h1>Join STADAERS</h1>
+        <p>Create your operator account and join the emergency response network.</p>
+        <div class="auth-brand-features">
+          <div class="auth-brand-feature">
+            <i class="bi bi-bell-fill"></i>
+            Instant accident alerts via SMS & Email
+          </div>
+          <div class="auth-brand-feature">
+            <i class="bi bi-camera-video-fill"></i>
+            AI-powered live detection
+          </div>
+          <div class="auth-brand-feature">
+            <i class="bi bi-clock-history"></i>
+            Full incident log access
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Form panel -->
+    <div class="auth-panel">
+      <span class="eyebrow mb-2">New Operator</span>
+      <p class="auth-panel-title">Create Profile</p>
+      <p class="auth-panel-sub">Fill in your details to set up your monitoring account.</p>
+
+      <form action="/newuser" method="post">
+        <!-- Personal info -->
+        <div class="form-group">
+          <label class="form-label">Full Name</label>
+          <div class="input-wrap">
+            <span class="input-icon"><i class="bi bi-person-fill"></i></span>
+            <input class="form-control" type="text" name="uname" placeholder="Your full name" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Mobile Number</label>
+            <div class="input-wrap">
+              <span class="input-icon"><i class="bi bi-phone"></i></span>
+              <input class="form-control" type="text" name="mobile" placeholder="+91 9876543210" required>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Email Address</label>
+            <div class="input-wrap">
+              <span class="input-icon"><i class="bi bi-envelope"></i></span>
+              <input class="form-control" type="email" name="email" placeholder="you@email.com" required>
+            </div>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label class="form-label">Monitoring Location</label>
+          <div class="input-wrap">
+            <span class="input-icon"><i class="bi bi-geo-alt"></i></span>
+            <input class="form-control" type="text" name="address" placeholder="Zone / address" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div class="form-group">
+            <label class="form-label">Operator ID</label>
+            <div class="input-wrap">
+              <span class="input-icon"><i class="bi bi-at"></i></span>
+              <input class="form-control" type="text" name="username" placeholder="Username" required autocomplete="username">
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <div class="input-wrap">
+              <span class="input-icon"><i class="bi bi-lock"></i></span>
+              <input class="form-control has-right" type="password" name="password" id="np-pw" placeholder="Password" required autocomplete="new-password">
+              <button type="button" class="input-icon-right" data-pw-toggle="np-pw" aria-label="Toggle password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <div style="display: flex; gap: 0.75rem; margin-top: 1.25rem;">
+          <button class="btn btn-primary flex-grow-1" type="submit">
+            <i class="bi bi-person-check-fill"></i> Create Account
+          </button>
+          <a class="btn btn-secondary" href="/UserLogin">
+            <i class="bi bi-arrow-left"></i> Back
+          </a>
+        </div>
+      </form>
+
+      <div class="auth-divider">or</div>
+      <p style="text-align: center; font-size: 0.875rem; color: var(--text-2);">
+        Already registered? <a href="/UserLogin" style="font-weight: 600;">Login here</a>
+      </p>
+    </div>
+  </div>
+
+  <script src="../static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/assets/js/stadaers.js"></script>
+</body>
+</html>

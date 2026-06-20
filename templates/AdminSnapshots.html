@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snapshots Command — STADAERS Admin</title>
+  <link href="{{ url_for('static', filename='assets/img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/stadaers-ui.css') }}" rel="stylesheet">
+  <style>
+    .snapshot-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 1.5rem;
+      margin-top: 1rem;
+    }
+    .snapshot-card {
+      background: white;
+      border: 1px solid var(--border);
+      border-radius: var(--r-xl);
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+      transition: all var(--dur-md) var(--ease);
+      display: flex;
+      flex-direction: column;
+    }
+    .snapshot-card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow-lg);
+      border-color: var(--border-2);
+    }
+    .snapshot-card-img-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      background: #0B1120;
+      overflow: hidden;
+      cursor: zoom-in;
+    }
+    .snapshot-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform var(--dur-lg) var(--ease);
+    }
+    .snapshot-card:hover .snapshot-card-img-wrap img {
+      transform: scale(1.05);
+    }
+    .snapshot-card-zoom-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(15,23,42,0.4);
+      display: grid;
+      place-items: center;
+      opacity: 0;
+      color: white;
+      font-size: 1.5rem;
+      transition: opacity var(--dur-md) var(--ease);
+    }
+    .snapshot-card:hover .snapshot-card-zoom-overlay {
+      opacity: 1;
+    }
+    .snapshot-card-content {
+      padding: 1.25rem;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.75rem;
+    }
+    .snapshot-card-details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+    .snapshot-card-title {
+      font-family: "Poppins", sans-serif;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-1);
+      margin: 0;
+    }
+    .snapshot-card-meta {
+      font-size: 0.78rem;
+      color: var(--text-3);
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .snapshot-card-meta i {
+      color: var(--primary);
+    }
+    .snapshot-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border-light);
+    }
+    .snapshot-card-operator {
+      display: flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--text-2);
+    }
+    .snapshot-card-avatar {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--primary), var(--accent));
+      color: white;
+      font-size: 0.65rem;
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+    }
+  </style>
+</head>
+<body>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div id="flash-messages" data-flash-messages="{{ messages | tojson }}"></div>{% endif %}
+  {% endwith %}
+
+  <div class="admin-layout">
+
+    <!-- LEFT SIDEBAR -->
+    {% include 'admin_sidebar.html' %}
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+
+      <!-- Top bar -->
+      {% set active_icon = "bi-camera-fill" %}
+      {% set active_title = "Surveillance Snapshots" %}
+      {% include 'admin_topbar.html' %}
+
+      <div class="admin-content">
+
+        <!-- Page header -->
+        <div class="admin-page-header" data-animate>
+          <span class="eyebrow eyebrow-danger">Surveillance Evidence</span>
+          <h1>Alert Snapshots Grid</h1>
+          <p>Visual records of all system-flagged accident detection events. Click any thumbnail to expand.</p>
+        </div>
+
+        {% if snapshots %}
+        <div class="snapshot-grid" data-animate>
+          {% for item in snapshots %}
+          <div class="snapshot-card">
+            <div class="snapshot-card-img-wrap snapshot-thumb"
+                 data-src="{{ url_for('Snapshot', filename=item[6]) }}"
+                 data-title="Detection by {{ item[1] }} — {{ item[0] }}">
+              <img src="{{ url_for('Snapshot', filename=item[6]) }}" alt="Snapshot">
+              <div class="snapshot-card-zoom-overlay">
+                <i class="bi bi-zoom-in"></i>
+              </div>
+            </div>
+            <div class="snapshot-card-content">
+              <div class="snapshot-card-details">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.25rem;">
+                  <span class="badge badge-danger" style="font-size:0.68rem;font-weight:700;">{{ item[2] }}</span>
+                  <span style="font-family:'Monaco',monospace;font-size:0.75rem;font-weight:700;color:var(--primary);">{{ item[3] }}</span>
+                </div>
+                <h3 class="snapshot-card-title">Accident Event Detected</h3>
+                <div class="snapshot-card-meta">
+                  <i class="bi bi-clock-history"></i>
+                  <span>{{ item[0] }}</span>
+                </div>
+              </div>
+              <div class="snapshot-card-footer">
+                <div class="snapshot-card-operator">
+                  <div class="snapshot-card-avatar">{{ item[1][0] if item[1] else '?' }}</div>
+                  <span>{{ item[1] }}</span>
+                </div>
+                <span class="user-id-badge" style="font-size:0.62rem;">LOG EVENT</span>
+              </div>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="card" data-animate>
+          <div class="card-body">
+            <div class="empty-state">
+              <i class="bi bi-camera-video-off"></i>
+              <p>No captured snapshots found in the logs database.</p>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+      </div><!-- /admin-content -->
+    </div><!-- /admin-main -->
+  </div><!-- /admin-layout -->
+
+  <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/stadaers.js') }}"></script>
+  <script>
+    (function() {
+      var toggle = document.getElementById('sidebarToggle');
+      var sidebar = document.getElementById('sidebar');
+      var overlay = document.getElementById('sidebarOverlay');
+      function open() { sidebar.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('sidebar-open'); toggle.innerHTML='<i class="bi bi-x-lg"></i>'; }
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('sidebar-open'); toggle.innerHTML='<i class="bi bi-list"></i>'; }
+      toggle.addEventListener('click', function() { sidebar.classList.contains('open') ? close() : open(); });
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>

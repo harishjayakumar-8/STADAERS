@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard — STADAERS</title>
+  <link href="{{ url_for('static', filename='assets/img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/stadaers-ui.css') }}" rel="stylesheet">
+</head>
+<body>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div id="flash-messages" data-flash-messages="{{ messages | tojson }}"></div>{% endif %}
+  {% endwith %}
+
+  <div class="admin-layout">
+
+    <!-- LEFT SIDEBAR -->
+    {% include 'admin_sidebar.html' %}
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+
+      <!-- Top bar -->
+      {% set active_icon = "bi-house-fill" %}
+      {% set active_title = "Dashboard Overview" %}
+      {% include 'admin_topbar.html' %}
+
+      <div class="admin-content">
+
+        <!-- Page header -->
+        <div class="admin-page-header" data-animate>
+          <span class="eyebrow eyebrow-danger">Emergency Command Center</span>
+          <h1>System Dashboard</h1>
+          <p>Analytics overview, system health, and recent detection activity.</p>
+        </div>
+
+        <!-- Metric cards -->
+        <div class="grid-4 mb-4">
+          <div class="metric-box" data-animate>
+            <div class="metric-icon" style="background:var(--primary-light);color:var(--primary);">
+              <i class="bi bi-people-fill"></i>
+            </div>
+            <div class="metric-value">{{ data | length if data else 0 }}</div>
+            <div class="metric-label">Registered Operators</div>
+          </div>
+          <div class="metric-box" data-animate data-delay="1">
+            <div class="metric-icon" style="background:var(--danger-bg);color:var(--danger);">
+              <i class="bi bi-exclamation-triangle-fill"></i>
+            </div>
+            <div class="metric-value">{{ history | length if history else 0 }}</div>
+            <div class="metric-label">Detection Events</div>
+          </div>
+          <div class="metric-box" data-animate data-delay="2">
+            <div class="metric-icon" style="background:var(--success-bg);color:var(--success);">
+              <i class="bi bi-envelope-check-fill"></i>
+            </div>
+            <div class="metric-value">Online</div>
+            <div class="metric-label">Alert Channels</div>
+          </div>
+          <div class="metric-box" data-animate data-delay="3">
+            <div class="metric-icon" style="background:var(--info-bg);color:var(--info);">
+              <i class="bi bi-database-fill"></i>
+            </div>
+            <div class="metric-value">Active</div>
+            <div class="metric-label">Database</div>
+          </div>
+        </div>
+
+        <!-- Analytics + System status -->
+        <div class="grid-2 mb-4">
+
+          <!-- Bar chart -->
+          <div class="card" data-animate>
+            <div class="card-body">
+              <div class="section-hd">
+                <div>
+                  <span class="eyebrow">Overview</span>
+                  <h2>Event Analytics</h2>
+                </div>
+                <span class="badge badge-primary">7 Days</span>
+              </div>
+              <div class="bar-chart" aria-label="Detection events">
+                <div class="bar-col" style="height:35%;" title="Mon"></div>
+                <div class="bar-col" style="height:68%;" title="Tue"></div>
+                <div class="bar-col" style="height:44%;" title="Wed"></div>
+                <div class="bar-col" style="height:82%;" title="Thu"></div>
+                <div class="bar-col" style="height:58%;" title="Fri"></div>
+                <div class="bar-col" style="height:74%;" title="Sat"></div>
+                <div class="bar-col" style="height:91%;" title="Sun"></div>
+              </div>
+              <div style="display:flex;justify-content:space-between;margin-top:0.5rem;font-size:0.72rem;color:var(--text-3);font-weight:600;">
+                <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Sun</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- System status -->
+          <div class="card" data-animate data-delay="1">
+            <div class="card-body">
+              <div class="section-hd mb-3">
+                <div>
+                  <span class="eyebrow">Live Status</span>
+                  <h2>System Health</h2>
+                </div>
+                <span class="status status-success">Operational</span>
+              </div>
+              <ul class="sys-timeline">
+                <li class="sys-item">
+                  <div class="sys-dot"></div>
+                  <div>
+                    <div class="sys-item-label">YOLO AI Engine</div>
+                    <div class="sys-item-sub">Detection model initialized and processing live frames</div>
+                  </div>
+                </li>
+                <li class="sys-item">
+                  <div class="sys-dot"></div>
+                  <div>
+                    <div class="sys-item-label">Alert System</div>
+                    <div class="sys-item-sub">Email and SMS delivery channels configured</div>
+                  </div>
+                </li>
+                <li class="sys-item">
+                  <div class="sys-dot"></div>
+                  <div>
+                    <div class="sys-item-label">Database</div>
+                    <div class="sys-item-sub">MySQL tracking all detection and operator events</div>
+                  </div>
+                </li>
+                <li class="sys-item">
+                  <div class="sys-dot"></div>
+                  <div>
+                    <div class="sys-item-label">Webcam Interface</div>
+                    <div class="sys-item-sub">OpenCV ready for operator-triggered detection sessions</div>
+                  </div>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent detections + Quick actions -->
+        <div class="grid-2 mb-4">
+
+          <!-- Recent 5 events -->
+          <div class="card" data-animate>
+            <div class="card-body">
+              <div class="section-hd">
+                <div>
+                  <span class="eyebrow">Latest</span>
+                  <h2>Recent Detections</h2>
+                </div>
+                <a href="{{ url_for('AdminLogs') }}" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-right"></i> All Logs</a>
+              </div>
+              {% if history %}
+              <div class="activity-list">
+                {% for item in history[:5] %}
+                <div class="activity-item">
+                  <div class="activity-dot danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                  <div class="activity-content">
+                    <strong>{{ item[1] }} — <span style="color:var(--danger);">{{ item[2] }}</span></strong>
+                    <span>{{ item[0] }} · Confidence: {{ item[3] }}</span>
+                  </div>
+                  {% if item[6] %}
+                  <img class="snapshot-thumb" style="width:40px;height:32px;"
+                       src="{{ url_for('Snapshot', filename=item[6]) }}"
+                       data-src="{{ url_for('Snapshot', filename=item[6]) }}"
+                       data-title="Detection by {{ item[1] }} — {{ item[0] }}"
+                       alt="Snapshot">
+                  {% endif %}
+                </div>
+                {% endfor %}
+              </div>
+              {% else %}
+              <div class="empty-state" style="padding:2rem 1rem;">
+                <i class="bi bi-inbox"></i>
+                <p>No detection events yet.</p>
+              </div>
+              {% endif %}
+            </div>
+          </div>
+
+          <!-- Quick management shortcuts -->
+          <div class="card" data-animate data-delay="1">
+            <div class="card-body">
+              <div class="section-hd">
+                <div>
+                  <span class="eyebrow">Shortcuts</span>
+                  <h2>Quick Management</h2>
+                </div>
+              </div>
+              <div class="quick-grid">
+                <a class="quick-card" href="{{ url_for('AdminUsers') }}">
+                  <div class="quick-card-icon"><i class="bi bi-people-fill"></i></div>
+                  <div class="quick-card-copy">
+                    <strong>User Profiles</strong>
+                    <span>{{ data | length if data else 0 }} operators</span>
+                  </div>
+                </a>
+                <a class="quick-card quick-card-danger" href="{{ url_for('AdminLogs') }}">
+                  <div class="quick-card-icon"><i class="bi bi-clock-history"></i></div>
+                  <div class="quick-card-copy">
+                    <strong>Detection Logs</strong>
+                    <span>{{ history | length if history else 0 }} events</span>
+                  </div>
+                </a>
+                <a class="quick-card quick-card-success" href="{{ url_for('AdminSnapshots') }}">
+                  <div class="quick-card-icon"><i class="bi bi-camera-fill"></i></div>
+                  <div class="quick-card-copy">
+                    <strong>Snapshots</strong>
+                    <span>View captures</span>
+                  </div>
+                </a>
+                <a class="quick-card" href="{{ url_for('AdminProfile') }}">
+                  <div class="quick-card-icon" style="background:var(--bg);color:var(--text-2);"><i class="bi bi-person-badge"></i></div>
+                  <div class="quick-card-copy">
+                    <strong>Admin Profile</strong>
+                    <span>Account details</span>
+                  </div>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /admin-content -->
+    </div><!-- /admin-main -->
+  </div><!-- /admin-layout -->
+
+  <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/stadaers.js') }}"></script>
+  <script>
+    (function() {
+      var toggle = document.getElementById('sidebarToggle');
+      var sidebar = document.getElementById('sidebar');
+      var overlay = document.getElementById('sidebarOverlay');
+      function open() { sidebar.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('sidebar-open'); toggle.innerHTML='<i class="bi bi-x-lg"></i>'; }
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('sidebar-open'); toggle.innerHTML='<i class="bi bi-list"></i>'; }
+      toggle.addEventListener('click', function() { sidebar.classList.contains('open') ? close() : open(); });
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>

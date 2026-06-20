@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Detection History — STADAERS</title>
+  <link href="../static/assets/img/favicon.png" rel="icon">
+  <link href="../static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/assets/css/stadaers-ui.css" rel="stylesheet">
+  <link href="../static/assets/css/sidebar-additions.css" rel="stylesheet">
+</head>
+<body>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div id="flash-messages" data-flash-messages="{{ messages | tojson }}"></div>{% endif %}
+  {% endwith %}
+
+  {% set user = data[0] if data else None %}
+
+  <nav class="user-nav">
+    <div class="user-nav-inner">
+      <a class="user-nav-brand" href="/Userhome">
+        <div class="user-nav-brand-icon"><i class="bi bi-shield-check"></i></div>
+        <div class="user-nav-brand-copy">
+          <strong>STADAERS</strong>
+          <small>Operator Console</small>
+        </div>
+      </a>
+      <div class="user-nav-links">
+        <a class="user-nav-link" href="/Userhome"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a class="user-nav-link" href="/Predict"><i class="bi bi-camera-video"></i> Detection</a>
+        <a class="user-nav-link active" href="/UserHistory"><i class="bi bi-clock-history"></i> History</a>
+        <a class="user-nav-link" href="/UserProfile"><i class="bi bi-person"></i> Profile</a>
+      </div>
+      <div class="user-nav-right">
+        <div class="user-nav-identity">
+          <div class="user-nav-avatar">{{ (user[1][0] if user and user[1] else 'O') }}</div>
+          <span class="user-nav-name">{{ user[1] if user else 'Operator' }}</span>
+        </div>
+        <a class="user-nav-action-btn" href="/Predict"><i class="bi bi-play-circle-fill"></i> Start Detection</a>
+        <a class="user-nav-icon-btn" href="/" aria-label="Logout" title="Logout"><i class="bi bi-box-arrow-right"></i></a>
+      </div>
+      <button class="user-nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <div class="container">
+
+      <div class="dash-header" data-animate>
+        <div class="dash-header-text">
+          <span class="eyebrow">Event Log</span>
+          <h1>Detection History</h1>
+          <p>All accident detection events with confidence scores, alert delivery status, and snapshots.</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:0.75rem;">
+          <span class="badge badge-primary">{{ history | length if history else 0 }} EVENTS</span>
+          <a class="btn btn-primary btn-sm" href="/Predict"><i class="bi bi-play-circle-fill"></i> New Detection</a>
+        </div>
+      </div>
+
+      <div class="card" data-animate>
+        <div class="card-body">
+          {% if history %}
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Timestamp</th>
+                  <th>Detection Type</th>
+                  <th>Confidence</th>
+                  <th>Email Alert</th>
+                  <th>SMS Alert</th>
+                  <th>Snapshot</th>
+                </tr>
+              </thead>
+              <tbody>
+                {% for item in history %}
+                <tr>
+                  <td><span style="font-size:0.8rem;color:var(--text-3);font-family:'Monaco',monospace;">{{ item[0] }}</span></td>
+                  <td><span class="badge badge-danger">{{ item[2] }}</span></td>
+                  <td><strong style="color:var(--primary);font-size:0.95rem;">{{ item[3] }}</strong></td>
+                  <td>
+                    <span class="del-badge {% if item[4] == 'Delivered' %}delivered{% elif item[4] == 'Pending' %}pending{% else %}failed{% endif %}">
+                      {{ item[4] }}
+                    </span>
+                  </td>
+                  <td>
+                    <span class="del-badge {% if item[5] == 'Delivered' %}delivered{% elif item[5] == 'Pending' %}pending{% else %}failed{% endif %}">
+                      {{ item[5] }}
+                    </span>
+                  </td>
+                  <td>
+                    {% if item[6] %}
+                    <img class="snapshot-thumb"
+                         src="/Snapshot/{{ item[6] }}"
+                         data-src="/Snapshot/{{ item[6] }}"
+                         data-title="Detection Snapshot — {{ item[0] }}"
+                         alt="Snapshot">
+                    {% else %}
+                    <span style="color:var(--text-3);font-size:0.82rem;">—</span>
+                    {% endif %}
+                  </td>
+                </tr>
+                {% endfor %}
+              </tbody>
+            </table>
+          </div>
+          {% else %}
+          <div class="empty-state">
+            <i class="bi bi-inbox"></i>
+            <p>No detection events yet. Start the AI engine to begin logging incidents.</p>
+            <a class="btn btn-primary mt-3" href="/Predict" style="margin-top:1.25rem;"><i class="bi bi-play-circle-fill"></i> Start Detection</a>
+          </div>
+          {% endif %}
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>STADAERS</strong> — Smart Traffic Accident Detection And Emergency Response System
+    </div>
+  </footer>
+
+  <script src="../static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/assets/js/stadaers.js"></script>
+</body>
+</html>

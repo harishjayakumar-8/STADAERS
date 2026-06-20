@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Profile — STADAERS</title>
+  <link href="{{ url_for('static', filename='assets/img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/stadaers-ui.css') }}" rel="stylesheet">
+</head>
+<body>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div id="flash-messages" data-flash-messages="{{ messages | tojson }}"></div>{% endif %}
+  {% endwith %}
+
+  <div class="admin-layout">
+
+    <!-- LEFT SIDEBAR -->
+    {% include 'admin_sidebar.html' %}
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+      
+      <!-- Top bar -->
+      {% set active_icon = "bi-person-badge" %}
+      {% set active_title = "Admin Profile" %}
+      {% include 'admin_topbar.html' %}
+
+      <div class="admin-content">
+        <div class="profile-page-layout" style="max-width:800px;">
+
+          <!-- Hero banner -->
+          <div class="profile-page-hero admin-hero" data-animate>
+            <div class="profile-page-avatar">
+              <i class="bi bi-person-badge-fill"></i>
+            </div>
+            <div class="profile-page-hero-copy">
+              <span class="eyebrow">System Administrator</span>
+              <h1>Administrator</h1>
+              <p>Emergency Command Center · Full system access</p>
+              <div style="margin-top:1rem;display:flex;gap:0.75rem;flex-wrap:wrap;">
+                <span class="status status-danger" style="background:rgba(220,38,38,0.2);color:#FCA5A5;">Armed</span>
+                <span class="badge badge-danger">ADMIN</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Stats -->
+          <div class="profile-page-stats" data-animate data-delay="1">
+            <div class="profile-page-stat">
+              <div class="val">{{ data | length if data else 0 }}</div>
+              <div class="lbl">Operators Managed</div>
+            </div>
+            <div class="profile-page-stat">
+              <div class="val">{{ history | length if history else 0 }}</div>
+              <div class="lbl">Detection Events</div>
+            </div>
+            <div class="profile-page-stat">
+              <div class="val" style="color:var(--success);">Online</div>
+              <div class="lbl">System State</div>
+            </div>
+          </div>
+
+          <!-- Admin info card -->
+          <div class="profile-info-card" data-animate data-delay="2">
+            <h3><i class="bi bi-shield-lock"></i> Administrator Information</h3>
+            <div class="profile-info-rows">
+              <div class="profile-info-row">
+                <span class="row-label">Role</span>
+                <span class="row-value"><span class="badge badge-danger">System Administrator</span></span>
+              </div>
+              <div class="profile-info-row">
+                <span class="row-label">Access Level</span>
+                <span class="row-value">Full — Emergency Command Center</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="row-label">System Status</span>
+                <span class="row-value"><span class="status status-success">Operational</span></span>
+              </div>
+              <div class="profile-info-row">
+                <span class="row-label">Alert Channels</span>
+                <span class="row-value">Email + SMS — Active</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="row-label">AI Engine</span>
+                <span class="row-value">YOLO Detection — Ready</span>
+              </div>
+              <div class="profile-info-row">
+                <span class="row-label">Database</span>
+                <span class="row-value">MySQL — Connected</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Management summary -->
+          <div class="profile-info-card" data-animate data-delay="3">
+            <h3><i class="bi bi-bar-chart-line"></i> Management Summary</h3>
+            <div class="quick-grid" style="margin-top:0.5rem;">
+              <a class="quick-card" href="{{ url_for('AdminUsers') }}">
+                <div class="quick-card-icon"><i class="bi bi-people-fill"></i></div>
+                <div class="quick-card-copy">
+                  <strong>{{ data | length if data else 0 }} Operators</strong>
+                  <span>Manage user profiles</span>
+                </div>
+              </a>
+              <a class="quick-card quick-card-danger" href="{{ url_for('AdminLogs') }}">
+                <div class="quick-card-icon"><i class="bi bi-clock-history"></i></div>
+                <div class="quick-card-copy">
+                  <strong>{{ history | length if history else 0 }} Events</strong>
+                  <span>View detection logs</span>
+                </div>
+              </a>
+              <a class="quick-card quick-card-success" href="{{ url_for('AdminSnapshots') }}">
+                <div class="quick-card-icon"><i class="bi bi-camera-fill"></i></div>
+                <div class="quick-card-copy">
+                  <strong>Snapshots</strong>
+                  <span>View all captures</span>
+                </div>
+              </a>
+              <a class="quick-card" href="{{ url_for('Adminhomee') }}">
+                <div class="quick-card-icon" style="background:var(--bg);color:var(--text-2);"><i class="bi bi-house-fill"></i></div>
+                <div class="quick-card-copy">
+                  <strong>Dashboard</strong>
+                  <span>Back to overview</span>
+                </div>
+              </a>
+            </div>
+          </div>
+
+          <!-- Recent incidents -->
+          <div class="profile-info-card" data-animate data-delay="4">
+            <h3><i class="bi bi-exclamation-triangle-fill" style="color:var(--danger);"></i> Recent System Activity</h3>
+            {% if history %}
+            <div class="activity-list">
+              {% for item in history[:5] %}
+              <div class="activity-item">
+                <div class="activity-dot danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                <div class="activity-content">
+                  <strong>{{ item[1] }} — {{ item[2] }}</strong>
+                  <span>{{ item[0] }} · Confidence: {{ item[3] }}</span>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state" style="padding:2rem 1rem;">
+              <i class="bi bi-inbox"></i>
+              <p>No activity recorded yet.</p>
+            </div>
+            {% endif %}
+          </div>
+
+          <!-- Action buttons -->
+          <div style="display:flex;gap:1rem;flex-wrap:wrap;" data-animate>
+            <a class="btn btn-danger" href="{{ url_for('Adminhomee') }}"><i class="bi bi-house-fill"></i> Command Center</a>
+            <a class="btn btn-secondary" href="{{ url_for('AdminUsers') }}"><i class="bi bi-people-fill"></i> Manage Operators</a>
+            <a class="btn btn-secondary" href="{{ url_for('AdminLogs') }}"><i class="bi bi-clock-history"></i> View Logs</a>
+          </div>
+
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/stadaers.js') }}"></script>
+  <script>
+    (function() {
+      var toggle = document.getElementById('sidebarToggle');
+      var sidebar = document.getElementById('sidebar');
+      var overlay = document.getElementById('sidebarOverlay');
+      function open() { sidebar.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('sidebar-open'); toggle.innerHTML='<i class="bi bi-x-lg"></i>'; }
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('sidebar-open'); toggle.innerHTML='<i class="bi bi-list"></i>'; }
+      toggle.addEventListener('click', function() { sidebar.classList.contains('open') ? close() : open(); });
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>

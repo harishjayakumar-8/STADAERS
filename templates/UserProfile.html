@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My Profile — STADAERS</title>
+  <link href="../static/assets/img/favicon.png" rel="icon">
+  <link href="../static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/assets/css/stadaers-ui.css" rel="stylesheet">
+  <link href="../static/assets/css/sidebar-additions.css" rel="stylesheet">
+</head>
+<body>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div id="flash-messages" data-flash-messages="{{ messages | tojson }}"></div>{% endif %}
+  {% endwith %}
+
+  {% set user = data[0] if data else None %}
+
+  <nav class="user-nav">
+    <div class="user-nav-inner">
+      <a class="user-nav-brand" href="/Userhome">
+        <div class="user-nav-brand-icon"><i class="bi bi-shield-check"></i></div>
+        <div class="user-nav-brand-copy">
+          <strong>STADAERS</strong>
+          <small>Operator Console</small>
+        </div>
+      </a>
+      <div class="user-nav-links">
+        <a class="user-nav-link" href="/Userhome"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a class="user-nav-link" href="/Predict"><i class="bi bi-camera-video"></i> Detection</a>
+        <a class="user-nav-link" href="/UserHistory"><i class="bi bi-clock-history"></i> History</a>
+        <a class="user-nav-link active" href="/UserProfile"><i class="bi bi-person"></i> Profile</a>
+      </div>
+      <div class="user-nav-right">
+        <div class="user-nav-identity">
+          <div class="user-nav-avatar">{{ (user[1][0] if user and user[1] else 'O') }}</div>
+          <span class="user-nav-name">{{ user[1] if user else 'Operator' }}</span>
+        </div>
+        <a class="user-nav-action-btn" href="/Predict"><i class="bi bi-play-circle-fill"></i> Start Detection</a>
+        <a class="user-nav-icon-btn" href="/" aria-label="Logout" title="Logout"><i class="bi bi-box-arrow-right"></i></a>
+      </div>
+      <button class="user-nav-toggle" aria-label="Toggle menu"><i class="bi bi-list"></i></button>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <div class="container">
+      <div class="profile-page-layout">
+
+        <!-- Hero banner -->
+        <div class="profile-page-hero" data-animate>
+          <div class="profile-page-avatar">
+            <i class="bi bi-person-circle"></i>
+          </div>
+          <div class="profile-page-hero-copy">
+            <span class="eyebrow">Operator Account</span>
+            <h1>{{ user[1] if user else 'Operator' }}</h1>
+            <p>{{ user[5] if user else 'operator' }} · Active monitoring station</p>
+            <div style="margin-top:1rem;">
+              <span class="status status-success" style="background:rgba(5,150,105,0.2);color:#6EE7B7;">System Active</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Stats row -->
+        <div class="profile-page-stats" data-animate data-delay="1">
+          <div class="profile-page-stat">
+            <div class="val">{{ history | length if history else 0 }}</div>
+            <div class="lbl">Detection Events</div>
+          </div>
+          <div class="profile-page-stat">
+            <div class="val" style="color:var(--success);">Active</div>
+            <div class="lbl">Account Status</div>
+          </div>
+          <div class="profile-page-stat">
+            <div class="val" style="color:var(--primary);">Online</div>
+            <div class="lbl">Alert Channels</div>
+          </div>
+        </div>
+
+        <!-- Account Information -->
+        <div class="profile-info-card" data-animate data-delay="2">
+          <h3><i class="bi bi-person-lines-fill"></i> Account Information</h3>
+          <div class="profile-info-rows">
+            {% if user %}
+            <div class="profile-info-row">
+              <span class="row-label">Full Name</span>
+              <span class="row-value">{{ user[1] }}</span>
+            </div>
+            <div class="profile-info-row">
+              <span class="row-label">Operator ID</span>
+              <span class="row-value">
+                <span class="badge badge-primary">{{ user[5] }}</span>
+              </span>
+            </div>
+            <div class="profile-info-row">
+              <span class="row-label">Mobile Number</span>
+              <span class="row-value">{{ user[2] }}</span>
+            </div>
+            <div class="profile-info-row">
+              <span class="row-label">Email Address</span>
+              <span class="row-value">{{ user[3] }}</span>
+            </div>
+            <div class="profile-info-row">
+              <span class="row-label">Monitoring Zone</span>
+              <span class="row-value">{{ user[4] }}</span>
+            </div>
+            <div class="profile-info-row">
+              <span class="row-label">Account Status</span>
+              <span class="row-value"><span class="status status-success">Active</span></span>
+            </div>
+            {% else %}
+            <div class="profile-info-row">
+              <span class="row-label">Status</span>
+              <span class="row-value" style="color:var(--text-3);">Profile data unavailable.</span>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+
+        <!-- Recent Detection Activity -->
+        <div class="profile-info-card" data-animate data-delay="3">
+          <h3>
+            <i class="bi bi-clock-history"></i> Recent Detection Activity
+            <span class="badge badge-primary ms-auto" style="margin-left:auto;">{{ history | length if history else 0 }}</span>
+          </h3>
+          {% if history %}
+          <div class="activity-list">
+            {% for item in history[:6] %}
+            <div class="activity-item">
+              <div class="activity-dot danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+              <div class="activity-content">
+                <strong>{{ item[2] }} — Confidence: <span style="color:var(--primary);">{{ item[3] }}</span></strong>
+                <span>{{ item[0] }}</span>
+              </div>
+              <div style="display:flex;gap:0.35rem;flex-shrink:0;">
+                <span class="del-badge {% if item[4] == 'Delivered' %}delivered{% elif item[4] == 'Pending' %}pending{% else %}failed{% endif %}" style="font-size:0.62rem;">Email</span>
+                <span class="del-badge {% if item[5] == 'Delivered' %}delivered{% elif item[5] == 'Pending' %}pending{% else %}failed{% endif %}" style="font-size:0.62rem;">SMS</span>
+              </div>
+            </div>
+            {% endfor %}
+          </div>
+          {% if history | length > 6 %}
+          <div style="text-align:center;margin-top:1.25rem;">
+            <a class="btn btn-secondary btn-sm" href="/UserHistory"><i class="bi bi-arrow-right"></i> View All {{ history | length }} Events</a>
+          </div>
+          {% endif %}
+          {% else %}
+          <div class="empty-state" style="padding:2rem 1rem;">
+            <i class="bi bi-inbox"></i>
+            <p>No detection events yet. Start monitoring to log incidents.</p>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Actions -->
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;" data-animate data-delay="4">
+          <a class="btn btn-primary" href="/Predict"><i class="bi bi-play-circle-fill"></i> Start Detection</a>
+          <a class="btn btn-secondary" href="/UserHistory"><i class="bi bi-clock-history"></i> Full History</a>
+          <a class="btn btn-secondary" href="/Userhome"><i class="bi bi-arrow-left"></i> Back to Dashboard</a>
+        </div>
+
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>STADAERS</strong> — Smart Traffic Accident Detection And Emergency Response System
+    </div>
+  </footer>
+
+  <script src="../static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/assets/js/stadaers.js"></script>
+</body>
+</html>

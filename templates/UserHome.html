@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Operator Dashboard — STADAERS</title>
+  <link href="../static/assets/img/favicon.png" rel="icon">
+  <link href="../static/assets/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+  <link href="../static/assets/vendor/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+  <link href="../static/assets/css/stadaers-ui.css" rel="stylesheet">
+  <link href="../static/assets/css/sidebar-additions.css" rel="stylesheet">
+</head>
+<body>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div id="flash-messages" data-flash-messages="{{ messages | tojson }}"></div>{% endif %}
+  {% endwith %}
+
+  {% set user = data[0] if data else None %}
+
+  <!-- User Top Navbar -->
+  <nav class="user-nav">
+    <div class="user-nav-inner">
+      <a class="user-nav-brand" href="/Userhome">
+        <div class="user-nav-brand-icon"><i class="bi bi-shield-check"></i></div>
+        <div class="user-nav-brand-copy">
+          <strong>STADAERS</strong>
+          <small>Operator Console</small>
+        </div>
+      </a>
+
+      <div class="user-nav-links">
+        <a class="user-nav-link active" href="/Userhome"><i class="bi bi-speedometer2"></i> Dashboard</a>
+        <a class="user-nav-link" href="/Predict"><i class="bi bi-camera-video"></i> Detection</a>
+        <a class="user-nav-link" href="/UserHistory"><i class="bi bi-clock-history"></i> History</a>
+        <a class="user-nav-link" href="/UserProfile"><i class="bi bi-person"></i> Profile</a>
+      </div>
+
+      <div class="user-nav-right">
+        <div class="user-nav-identity">
+          <div class="user-nav-avatar">{{ (user[1][0] if user and user[1] else 'O') }}</div>
+          <span class="user-nav-name">{{ user[1] if user else 'Operator' }}</span>
+        </div>
+        <a class="user-nav-action-btn" href="/Predict">
+          <i class="bi bi-play-circle-fill"></i> Start Detection
+        </a>
+        <a class="user-nav-icon-btn" href="/" aria-label="Logout" title="Logout">
+          <i class="bi bi-box-arrow-right"></i>
+        </a>
+      </div>
+
+      <button class="user-nav-toggle" aria-label="Toggle menu">
+        <i class="bi bi-list"></i>
+      </button>
+    </div>
+  </nav>
+
+  <main class="shell">
+    <div class="container">
+
+      <!-- Dashboard header -->
+      <div class="dash-header" data-animate style="margin-bottom: 1.75rem;">
+        <div class="dash-header-text">
+          <span class="eyebrow">Operator Command Center</span>
+          <h1>Welcome back, {{ user[1].split()[0] if user and user[1] else 'Operator' }}</h1>
+          <p>AI detection system is armed and ready. Monitor your zone from this dashboard.</p>
+        </div>
+        <div style="display:flex;flex-direction:column;align-items:flex-end;gap:0.5rem;">
+          <span class="status status-success">System Ready</span>
+          <span style="font-size:0.75rem;color:var(--text-3);font-weight:600;">{{ history | length if history else 0 }} events logged</span>
+        </div>
+      </div>
+
+      <!-- Metric cards -->
+      <div class="grid-3 mb-4">
+        <div class="metric-box" data-animate>
+          <div class="metric-icon" style="background:var(--primary-light);color:var(--primary);">
+            <i class="bi bi-camera-video-fill"></i>
+          </div>
+          <div class="metric-value">Armed</div>
+          <div class="metric-label">Detection State</div>
+        </div>
+        <div class="metric-box" data-animate data-delay="1">
+          <div class="metric-icon" style="background:var(--success-bg);color:var(--success);">
+            <i class="bi bi-clock-history"></i>
+          </div>
+          <div class="metric-value">{{ history | length if history else 0 }}</div>
+          <div class="metric-label">Total Events</div>
+        </div>
+        <div class="metric-box" data-animate data-delay="2">
+          <div class="metric-icon" style="background:var(--danger-bg);color:var(--danger);">
+            <i class="bi bi-bell-fill"></i>
+          </div>
+          <div class="metric-value">Active</div>
+          <div class="metric-label">Alert System</div>
+        </div>
+      </div>
+
+      <!-- Detection launch + Recent events -->
+      <div class="grid-2 mb-4">
+
+        <!-- Detection card -->
+        <div class="detect-card" data-animate>
+          <div style="position:relative;z-index:1;">
+            <div style="display:inline-flex;align-items:center;gap:0.5rem;background:rgba(255,255,255,0.15);padding:0.3rem 0.75rem;border-radius:var(--r-full);font-size:0.7rem;font-weight:700;color:rgba(255,255,255,0.9);margin-bottom:1.25rem;text-transform:uppercase;letter-spacing:0.06em;">
+              <i class="bi bi-cpu"></i> YOLO AI Engine
+            </div>
+            <h3>Start Accident Detection</h3>
+            <p>Launch the AI vision pipeline. The system monitors your live webcam feed in real-time.</p>
+            <div style="display:flex;flex-direction:column;gap:0.75rem;">
+              <a class="btn btn-start" href="/Predict">
+                <i class="bi bi-play-circle-fill"></i> Launch Detection
+              </a>
+              <a class="btn" href="/UserHistory"
+                 style="background:rgba(255,255,255,0.12);color:white;border:1px solid rgba(255,255,255,0.25);">
+                <i class="bi bi-clock-history"></i> View Full History
+              </a>
+              <button class="btn" type="button"
+                style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);border:1px solid rgba(255,255,255,0.14);font-size:0.78rem;"
+                onclick="stadaersToast.info('Press Q in the OpenCV window to stop detection.')">
+                <i class="bi bi-question-circle"></i> How to stop
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Recent 5 events -->
+        <div class="card" data-animate data-delay="1" style="overflow:hidden;">
+          <div class="card-body">
+            <div class="section-hd">
+              <div>
+                <span class="eyebrow">Latest Activity</span>
+                <h2>Recent Detections</h2>
+              </div>
+              <a href="/UserHistory" class="btn btn-secondary btn-sm"><i class="bi bi-arrow-right"></i> All</a>
+            </div>
+            {% if history %}
+            <div class="activity-list">
+              {% for item in history[:5] %}
+              <div class="activity-item">
+                <div class="activity-dot danger"><i class="bi bi-exclamation-triangle-fill"></i></div>
+                <div class="activity-content">
+                  <strong>{{ item[2] }} — <span style="color:var(--primary);">{{ item[3] }}</span></strong>
+                  <span>{{ item[0] }}</span>
+                </div>
+                <div style="display:flex;flex-direction:column;gap:0.25rem;flex-shrink:0;">
+                  <span class="del-badge {% if item[4] == 'Delivered' %}delivered{% elif item[4] == 'Pending' %}pending{% else %}failed{% endif %}" style="font-size:0.62rem;">Email</span>
+                  <span class="del-badge {% if item[5] == 'Delivered' %}delivered{% elif item[5] == 'Pending' %}pending{% else %}failed{% endif %}" style="font-size:0.62rem;">SMS</span>
+                </div>
+              </div>
+              {% endfor %}
+            </div>
+            {% else %}
+            <div class="empty-state" style="padding:2rem 1rem;">
+              <i class="bi bi-inbox"></i>
+              <p>No detections yet. Launch the AI engine to begin monitoring.</p>
+            </div>
+            {% endif %}
+          </div>
+        </div>
+      </div>
+
+      <!-- Quick links -->
+      <div class="card" data-animate>
+        <div class="card-body" style="padding:1.5rem;">
+          <span class="eyebrow" style="margin-bottom:1rem;display:block;">Quick Access</span>
+          <div class="quick-grid">
+            <a class="quick-card" href="/Predict">
+              <div class="quick-card-icon"><i class="bi bi-play-circle-fill"></i></div>
+              <div class="quick-card-copy">
+                <strong>Start Detection</strong>
+                <span>Launch AI webcam monitoring</span>
+              </div>
+            </a>
+            <a class="quick-card quick-card-danger" href="/UserHistory">
+              <div class="quick-card-icon"><i class="bi bi-clock-history"></i></div>
+              <div class="quick-card-copy">
+                <strong>Detection History</strong>
+                <span>View all logged events</span>
+              </div>
+            </a>
+            <a class="quick-card quick-card-success" href="/UserProfile">
+              <div class="quick-card-icon"><i class="bi bi-person-circle"></i></div>
+              <div class="quick-card-copy">
+                <strong>My Profile</strong>
+                <span>Account details & settings</span>
+              </div>
+            </a>
+            <a class="quick-card" href="/">
+              <div class="quick-card-icon" style="background:var(--bg);color:var(--text-2);"><i class="bi bi-box-arrow-right"></i></div>
+              <div class="quick-card-copy">
+                <strong>Logout</strong>
+                <span>End your session safely</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>STADAERS</strong> — Smart Traffic Accident Detection And Emergency Response System
+    </div>
+  </footer>
+
+  <script src="../static/assets/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="../static/assets/js/stadaers.js"></script>
+</body>
+</html>

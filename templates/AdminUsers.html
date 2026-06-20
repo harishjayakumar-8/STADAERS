@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Profiles — STADAERS Admin</title>
+  <link href="{{ url_for('static', filename='assets/img/favicon.png') }}" rel="icon">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap/css/bootstrap.min.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/vendor/bootstrap-icons/bootstrap-icons.css') }}" rel="stylesheet">
+  <link href="{{ url_for('static', filename='assets/css/stadaers-ui.css') }}" rel="stylesheet">
+</head>
+<body>
+
+  {% with messages = get_flashed_messages() %}
+    {% if messages %}<div id="flash-messages" data-flash-messages="{{ messages | tojson }}"></div>{% endif %}
+  {% endwith %}
+
+  <div class="admin-layout">
+
+    <!-- LEFT SIDEBAR -->
+    {% include 'admin_sidebar.html' %}
+
+    <!-- MAIN CONTENT -->
+    <div class="admin-main">
+
+      <!-- Top bar -->
+      {% set active_icon = "bi-people-fill" %}
+      {% set active_title = "User Profiles" %}
+      {% include 'admin_topbar.html' %}
+
+      <div class="admin-content">
+
+        <div class="admin-page-header" data-animate>
+          <span class="eyebrow eyebrow-danger">Administration</span>
+          <h1>Operator Management</h1>
+          <p>View, manage, and control all registered operators across the STADAERS network.</p>
+        </div>
+
+        <!-- Summary strip -->
+        <div class="grid-3 mb-4">
+          <div class="metric-box" data-animate>
+            <div class="metric-icon" style="background:var(--primary-light);color:var(--primary);"><i class="bi bi-people-fill"></i></div>
+            <div class="metric-value">{{ data | length if data else 0 }}</div>
+            <div class="metric-label">Total Operators</div>
+          </div>
+          <div class="metric-box" data-animate data-delay="1">
+            <div class="metric-icon" style="background:var(--success-bg);color:var(--success);"><i class="bi bi-person-check-fill"></i></div>
+            <div class="metric-value">{{ data | length if data else 0 }}</div>
+            <div class="metric-label">Active Accounts</div>
+          </div>
+          <div class="metric-box" data-animate data-delay="2">
+            <div class="metric-icon" style="background:var(--info-bg);color:var(--info);"><i class="bi bi-shield-check"></i></div>
+            <div class="metric-value">Verified</div>
+            <div class="metric-label">Network Status</div>
+          </div>
+        </div>
+
+        <!-- User cards grid -->
+        {% if data %}
+        <div class="user-cards-grid" data-animate>
+          {% for user in data %}
+          <div class="user-card">
+            <div class="user-card-head">
+              <div class="user-card-avatar">{{ user[1][0] if user[1] else '?' }}</div>
+              <div class="user-card-meta">
+                <strong>{{ user[1] }}</strong>
+                <span><span class="badge badge-primary" style="font-size:0.65rem;">{{ user[5] }}</span></span>
+              </div>
+              <span class="status status-success" style="font-size:0.68rem;flex-shrink:0;">Active</span>
+            </div>
+            <div class="user-card-fields">
+              <div class="user-card-field">
+                <i class="bi bi-envelope"></i>
+                <span style="overflow-wrap:anywhere;">{{ user[3] }}</span>
+              </div>
+              <div class="user-card-field">
+                <i class="bi bi-phone"></i>
+                <span>{{ user[2] }}</span>
+              </div>
+              <div class="user-card-field">
+                <i class="bi bi-geo-alt"></i>
+                <span>{{ user[4] }}</span>
+              </div>
+            </div>
+            <div class="user-card-actions">
+              <span class="user-id-badge">#{{ user[0] }}</span>
+              <a class="btn btn-danger btn-sm"
+                 href="{{ url_for('DeleteUser', userid=user[0]) }}"
+                 data-confirm="Remove {{ user[1] }} from STADAERS? This cannot be undone.">
+                <i class="bi bi-trash"></i> Remove
+              </a>
+            </div>
+          </div>
+          {% endfor %}
+        </div>
+        {% else %}
+        <div class="card" data-animate>
+          <div class="card-body">
+            <div class="empty-state">
+              <i class="bi bi-people"></i>
+              <p>No operators registered in the system yet.</p>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+        <!-- Also show as table for quick reference -->
+        {% if data %}
+        <div class="card mt-4" data-animate>
+          <div class="card-body">
+            <div class="section-hd">
+              <div>
+                <span class="eyebrow">Table View</span>
+                <h2>All Operators</h2>
+              </div>
+              <span class="badge badge-primary">{{ data | length }} TOTAL</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Username</th>
+                    <th>Mobile</th>
+                    <th>Email</th>
+                    <th>Status</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  {% for user in data %}
+                  <tr>
+                    <td><span class="user-id-badge">#{{ user[0] }}</span></td>
+                    <td><strong style="color:var(--text-1);">{{ user[1] }}</strong></td>
+                    <td><span class="badge badge-primary">{{ user[5] }}</span></td>
+                    <td><span style="font-size:0.85rem;">{{ user[2] }}</span></td>
+                    <td><span style="font-size:0.85rem;">{{ user[3] }}</span></td>
+                    <td><span class="status status-success">Active</span></td>
+                    <td>
+                      <a class="btn btn-danger btn-sm"
+                         href="{{ url_for('DeleteUser', userid=user[0]) }}"
+                         data-confirm="Remove {{ user[1] }} from STADAERS?">
+                        <i class="bi bi-trash"></i> Delete
+                      </a>
+                    </td>
+                  </tr>
+                  {% endfor %}
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+
+      </div>
+    </div>
+  </div>
+
+  <script src="{{ url_for('static', filename='assets/vendor/bootstrap/js/bootstrap.bundle.min.js') }}"></script>
+  <script src="{{ url_for('static', filename='assets/js/stadaers.js') }}"></script>
+  <script>
+    (function() {
+      var toggle = document.getElementById('sidebarToggle');
+      var sidebar = document.getElementById('sidebar');
+      var overlay = document.getElementById('sidebarOverlay');
+      function open() { sidebar.classList.add('open'); overlay.classList.add('open'); document.body.classList.add('sidebar-open'); toggle.innerHTML='<i class="bi bi-x-lg"></i>'; }
+      function close() { sidebar.classList.remove('open'); overlay.classList.remove('open'); document.body.classList.remove('sidebar-open'); toggle.innerHTML='<i class="bi bi-list"></i>'; }
+      toggle.addEventListener('click', function() { sidebar.classList.contains('open') ? close() : open(); });
+      overlay.addEventListener('click', close);
+    })();
+  </script>
+</body>
+</html>

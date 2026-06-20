@@ -1,0 +1,37 @@
+{% set user = data[0] if data else None %}
+<!-- User Top Navbar -->
+<nav class="user-nav" style="animation: fadeDown 300ms var(--ease-out);">
+  <div class="user-nav-inner">
+    <a class="user-nav-brand" href="{{ url_for('Userhome') }}">
+      <div class="user-nav-brand-icon"><i class="bi bi-shield-check"></i></div>
+      <div class="user-nav-brand-copy">
+        <strong>STADAERS</strong>
+        <small>Operator Console</small>
+      </div>
+    </a>
+
+    <div class="user-nav-links">
+      <a class="user-nav-link" href="{{ url_for('Userhome') }}"><i class="bi bi-speedometer2"></i> Dashboard</a>
+      <a class="user-nav-link" href="{{ url_for('Predict') }}"><i class="bi bi-camera-video"></i> Detection</a>
+      <a class="user-nav-link" href="{{ url_for('UserHistory') }}"><i class="bi bi-clock-history"></i> History</a>
+      <a class="user-nav-link" href="{{ url_for('UserProfile') }}"><i class="bi bi-person"></i> Profile</a>
+    </div>
+
+    <div class="user-nav-right">
+      <div class="user-nav-identity">
+        <div class="user-nav-avatar">{{ (user[1][0] if user and user[1] else 'O') }}</div>
+        <span class="user-nav-name">{{ user[1] if user else 'Operator' }}</span>
+      </div>
+      <a class="user-nav-action-btn" href="{{ url_for('Predict') }}">
+        <i class="bi bi-play-circle-fill"></i> Start Detection
+      </a>
+      <a class="user-nav-icon-btn" href="{{ url_for('logout') }}" aria-label="Logout" title="Logout">
+        <i class="bi bi-box-arrow-right"></i>
+      </a>
+    </div>
+
+    <button class="user-nav-toggle" aria-label="Toggle menu">
+      <i class="bi bi-list"></i>
+    </button>
+  </div>
+</nav>
